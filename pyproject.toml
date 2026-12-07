@@ -24,7 +24,7 @@ Homepage = "https://github.com/szl-holdings/szl-engine-bench"
 Source = "https://github.com/szl-holdings/szl-engine-bench"
 Issues = "https://github.com/szl-holdings/szl-engine-bench/issues"
 Changelog = "https://github.com/szl-holdings/szl-engine-bench/releases"
-Hugging Face = "https://huggingface.co/SZLHOLDINGS"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 
 
 [tool.setuptools]
