@@ -22,7 +22,7 @@ from collections.abc import Mapping
 
 from . import benchmark_manifest as bm
 
-__version__ = "0.3.4"
+__version__ = "0.3.5"
 
 ENGINES = {
     "vllm": "VLLM_ENDPOINT",
