@@ -33,6 +33,10 @@ from a different workload is not evidence for this one.
 - [SGLang benchmark and profiling guide (source snapshot)](https://github.com/sgl-project/sglang/blob/50ed4c011ffb37e1c16248b99deab7d4dbdde79b/docs/developer_guide/benchmark_and_profiling.md)
 - [vLLM Bench metrics (source snapshot)](https://github.com/vllm-project/vllm-bench/blob/f3131823f167aa1e6f31a48be1ae15a18667a534/README.md#metrics)
 
+## Scope and data boundary
+
+Clinical scope and data acceptance are UNKNOWN. The excerpt does not state a non-clinical, no-PHI, no-patient-data, or synthetic-only boundary.
+
 ## States and measurement semantics
 
 - `MEASURED`: every requested run produced at least two non-empty streaming
@@ -196,6 +200,15 @@ GPU performance, energy measurement, or quality result is represented by CI.
 Apache-2.0 · Doctrine v11 · SZL Holdings
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
+
+## What this is NOT
+
+- Not a single-winner engine comparison; TTFT, ITL, end-to-end latency, and TTFT SLO attainment are reported separately.
+- Not transferable benchmark evidence; a benchmark from a different workload is not evidence for this one.
+- Not a conversion of SSE chunks into tokens; `tok_per_s` is `UNAVAILABLE` unless the endpoint supplies an integer `usage.completion_tokens` value.
+- Not measured prefix-reuse proof in `DECLARED`; the prefix hash is not checked against the prompt and no engine is contacted.
+- Not a maximum sustainable request rate; `goodput_at_slo` is the fraction of runs whose TTFT is at or below `--slo-ttft-ms`.
+- Not qualified by the old model-name check alone; low-level numerical diagnostics require the same model string and run count, and CLI comparisons also require the declared identity contract.
 
 ## License
 
